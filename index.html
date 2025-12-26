@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>LLM Testing & Prompt Engineering in QA</title>
+
+  <meta
+    name="description"
+    content="How LLM Testing and Prompt Engineering improve manual and automation testing."
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <span class="logo-mark">LLM</span>
+        <div class="logo-text">
+          <span>Testing & Prompts</span>
+          <small>For Manual & Automation QA</small>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#manual" class="nav-link">LLM-Assisted Manual Testing</a>
+        <a href="#automation" class="nav-link">LLM-Assisted Automation</a>
+        <a href="#patterns" class="nav-link">Prompt Patterns</a>
+        <a href="#examples" class="nav-link">Examples</a>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / OVERVIEW -->
+    <section id="overview" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill">AI in QA · Interview Demo Page</span>
+          <h1>
+            How
+            <span class="gradient-text">LLM Testing</span>
+            &amp;
+            <span class="gradient-text">Prompt Engineering</span><br />
+            upgrade Manual & Automation Testing
+          </h1>
+          <p class="hero-subtitle">
+            This page explains how I use Large Language Models (LLMs) and
+            prompt engineering to make testing faster, deeper, and more
+            reliable – <strong>without replacing QA thinking</strong>.
+          </p>
+
+          <div class="hero-switch">
+            <button class="switch-btn active" data-target="manual-view">
+              LLM-Assisted Manual Testing
+            </button>
+            <button class="switch-btn" data-target="automation-view">
+              LLM-Assisted Automation
+            </button>
+          </div>
+
+          <div class="switch-content active" id="manual-view">
+            <ul class="hero-list">
+              <li>Generate richer test ideas & edge cases</li>
+              <li>Summarise requirements & risks quickly</li>
+              <li>Turn messy conversations into clear test notes</li>
+            </ul>
+          </div>
+
+          <div class="switch-content" id="automation-view">
+            <ul class="hero-list">
+              <li>Draft test case skeletons in code (Selenium/Playwright)</li>
+              <li>Create test data, mocks and scenarios on demand</li>
+              <li>Review flaky test logic & suggest improvements</li>
+            </ul>
+          </div>
+
+          <p class="hero-note">
+            <strong>Note for interview:</strong>
+            I prepared this static page myself (HTML/CSS/JS) to show how I
+            think about LLMs in QA, not just how I prompt ChatGPT.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-card card-llm">
+            <header>
+              <span class="dot red"></span>
+              <span class="dot amber"></span>
+              <span class="dot green"></span>
+              <span class="small-label">LLM Test Snapshot</span>
+            </header>
+            <pre><code>{
+  "feature": "Refund Chatbot",
+  "risk": "Hallucinating refund rules",
+  "test_type": "LLM Behaviour Test",
+  "input": "I bought this 40 days ago, can I refund?",
+  "expected": "Explains 30-day policy, no fake rules",
+  "status": "PASS ✅"
+}</code></pre>
+          </div>
+
+          <div class="floating-card card-prompt">
+            <p class="card-label">Prompt Engineering in QA</p>
+            <p class="card-title">
+              Good prompts = predictable model behaviour
+            </p>
+            <ul>
+              <li>Clear role (QA, developer, business)</li>
+              <li>Exact task (generate tests, analyse bug, etc.)</li>
+              <li>Constraints (format, length, style)</li>
+              <li>Examples (few-shot prompts)</li>
+            </ul>
+          </div>
+
+          <div class="hero-orbit">
+            <span>Coverage</span>
+            <span>Safety</span>
+            <span>Speed</span>
+            <span>Quality</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY IT MATTERS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why LLMs matter for QA today</h2>
+          <p>
+            LLMs are already inside products (chatbots, generators, copilots).
+            Testing them is different from testing a normal UI form.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge">🎯</div>
+            <h3>Outputs, not buttons</h3>
+            <p>
+              Traditional testing checks fixed outputs. LLMs can answer in
+              hundreds of ways. We need prompts, example sets and scoring
+              rules – not just “expected = X”.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge">⚠️</div>
+            <h3>New risk types</h3>
+            <p>
+              Hallucinations, unsafe content, policy violations, bias and
+              prompt injection. QA must understand these to design tests.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge">🚀</div>
+            <h3>Powerful assistant</h3>
+            <p>
+              With good prompts, LLMs help manual and automation testers:
+              ideas, code scaffolding, data, documentation – while the tester
+              still owns quality decisions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANUAL TESTING -->
+    <section id="manual" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>LLM & Prompt Engineering for Manual Testing</h2>
+          <p>
+            Think of the LLM as a smart test buddy. You still drive the
+            testing; the model helps you go broader and deeper.
+          </p>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card">
+            <h3>How I use it as a Manual Tester</h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Test idea generation:</strong> ask the LLM for edge
+                cases, negative scenarios, “what could go wrong”.
+              </li>
+              <li>
+                <strong>Risk analysis:</strong> summarise requirements and
+                identify high-risk flows.
+              </li>
+              <li>
+                <strong>Exploratory testing charters:</strong> turn user
+                stories into clear missions.
+              </li>
+              <li>
+                <strong>Summaries:</strong> convert long tickets/slack
+                threads into short notes.
+              </li>
+            </ul>
+
+            <h4 class="mt-md">Key manual testing benefits</h4>
+            <div class="chip-row">
+              <span class="chip">More ideas, less time</span>
+              <span class="chip">Better documentation</span>
+              <span class="chip">Risk-focused testing</span>
+              <span class="chip">Clearer communication</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Before vs After using LLM</h3>
+
+            <div class="compare">
+              <div class="compare-col">
+                <h4 class="compare-title">Before</h4>
+                <ul class="compare-list">
+                  <li>Manually brainstorming test ideas.</li>
+                  <li>Reading long requirements documents alone.</li>
+                  <li>Writing all test notes from scratch.</li>
+                  <li>Harder to explore “weird” user behaviour.</li>
+                </ul>
+              </div>
+              <div class="compare-col">
+                <h4 class="compare-title">After</h4>
+                <ul class="compare-list">
+                  <li>Use prompts to generate and refine test ideas.</li>
+                  <li>
+                    Ask the LLM to summarise requirements and highlight
+                    unclear parts.
+                  </li>
+                  <li>
+                    Auto-generate test charters / checklists, then adjust.
+                  </li>
+                  <li>
+                    Try adversarial prompts (angry users, multi-language,
+                    etc.).
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="small-muted">
+              Manual tester still decides what to run and what to trust. LLM
+              just accelerates thinking.
+            </p>
+          </div>
+        </div>
+
+        <!-- LLM-ASSISTED MANUAL EXAMPLES -->
+        <article id="llm-assisted-manual" class="card example-block">
+          <h3>LLM-Assisted Manual Testing – Practical Examples</h3>
+          <p class="small-muted">
+            How I use LLMs as a thinking partner while I stay responsible for test
+            design, risk analysis and decisions.
+          </p>
+
+          <!-- Example 1 -->
+          <div class="example-item">
+            <h4>1. Understanding Requirements Faster</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Read long, sometimes unclear user stories manually.</li>
+                  <li>Extract acceptance criteria by hand.</li>
+                  <li>Write down questions for PO/developers.</li>
+                  <li>20–30 minutes to get a solid mental model.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Paste user story + acceptance criteria into an LLM and ask:
+                    <em>“Summarise, highlight risks, and list open questions.”</em>
+                  </li>
+                  <li>Get a concise summary, key risks and clarification questions.</li>
+                  <li>Use that as a starting point for discussions with the team.</li>
+                  <li>Reach clarity in minutes instead of half an hour.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example 2 -->
+          <div class="example-item">
+            <h4>2. Exploratory Test Ideas & Edge Cases</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Brainstorm test ideas alone based on experience.</li>
+                  <li>May miss rare edge cases or abuse scenarios.</li>
+                  <li>More time spent on idea generation than execution.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Generate exploratory test ideas for this feature. Include
+                      happy path, boundary, negative, usability and accessibility cases.”</em>
+                  </li>
+                  <li>Receive 20–40 structured ideas in seconds.</li>
+                  <li>Select, merge and refine the most valuable ones.</li>
+                  <li>Start testing with a richer, risk-based idea set.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example 3 -->
+          <div class="example-item">
+            <h4>3. Creating Test Charters & Notes</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Write exploratory charters manually from user stories.</li>
+                  <li>Spend time formatting notes and structure.</li>
+                  <li>Inconsistent structure between testers.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Create an exploratory test charter for this story focusing on risks,
+                      data, environment and exit criteria.”</em>
+                  </li>
+                  <li>LLM generates a structured charter template.</li>
+                  <li>I adjust wording, add domain-specific risks.</li>
+                  <li>Faster preparation, more time for actual testing.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example 4 -->
+          <div class="example-item">
+            <h4>4. Adversarial User Scenarios (for Chatbots / LLM Features)</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Simple inputs like “I want a refund”, “My order is late”.</li>
+                  <li>Harder to simulate angry, vague or multilingual users.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Generate 30 user messages for refund requests: angry tone,
+                      vague, mixed languages, slang and emojis.”</em>
+                  </li>
+                  <li>LLM outputs realistic, messy user messages.</li>
+                  <li>Use these as inputs to test robustness of chatbots.</li>
+                  <li>Better coverage of real-world behaviour and abuse.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example 5 -->
+          <div class="example-item">
+            <h4>5. Test Data Generation</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Manually create lists of invalid emails, phone numbers, etc.</li>
+                  <li>Time-consuming and often repetitive.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Generate 50 invalid but realistic email addresses with different
+                      types of mistakes.”</em>
+                  </li>
+                  <li>Copy into test data files or test management tool.</li>
+                  <li>More variation, less manual typing.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUTOMATION TESTING -->
+    <section id="automation" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>LLM & Prompt Engineering for Automation Testing</h2>
+          <p>
+            For automation, LLMs act like a coding assistant and design
+            helper. It doesn’t replace frameworks; it speeds them up.
+          </p>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card">
+            <h3>How I use it as an Automation Engineer</h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Test case skeletons:</strong> generate initial
+                Selenium/Playwright test code from user flows.
+              </li>
+              <li>
+                <strong>Data generation:</strong> create realistic positive
+                and negative datasets.
+              </li>
+              <li>
+                <strong>Refactor suggestions:</strong> review flaky tests,
+                suggest better waits/assertions.
+              </li>
+              <li>
+                <strong>API test ideas:</strong> design boundary and error
+                cases for Postman/REST clients.
+              </li>
+            </ul>
+
+            <h4 class="mt-md">What stays manual</h4>
+            <ul class="bullet-list">
+              <li>Choosing the right assertions.</li>
+              <li>Maintaining framework structure & design patterns.</li>
+              <li>Reviewing code quality & reliability.</li>
+              <li>Final decision if a test is “good enough”.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>LLM Testing in CI/CD</h3>
+            <p class="small-muted">
+              When the application itself uses an LLM (e.g. chatbot, AI
+              assistant), I combine automation with LLM-focused checks.
+            </p>
+
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-badge">1</span>
+                <div>
+                  <h4>Define golden test prompts</h4>
+                  <p>
+                    A set of inputs where we know what “good” and “bad”
+                    looks like.
+                  </p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-badge">2</span>
+                <div>
+                  <h4>Call LLM API in tests</h4>
+                  <p>
+                    Automation sends prompts and collects responses as part
+                    of the pipeline.
+                  </p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-badge">3</span>
+                <div>
+                  <h4>Score outputs</h4>
+                  <p>
+                    Check for keywords, structure, safety rules. Complex
+                    scoring can even use another LLM.
+                  </p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-badge">4</span>
+                <div>
+                  <h4>Track trends per release</h4>
+                  <p>
+                    Compare model versions and fail the build if quality
+                    drops.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="small-muted">
+              This links traditional test automation with LLM-specific
+              behaviour testing.
+            </p>
+          </div>
+        </div>
+
+        <!-- LLM-ASSISTED AUTOMATION EXAMPLES -->
+        <article id="llm-assisted-automation" class="card example-block">
+          <h3>LLM-Assisted Automation – Practical Examples</h3>
+          <p class="small-muted">
+            How I use LLMs to speed up automation without giving up control over
+            framework design or code quality.
+          </p>
+
+          <!-- Example A1 -->
+          <div class="example-item">
+            <h4>1. Generating Test Skeletons (Playwright / Selenium)</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Write test structure, imports and basic flows by hand.</li>
+                  <li>Look up syntax or API usage from docs.</li>
+                  <li>Spend more time on boilerplate than on logic.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Generate a Playwright test skeleton for login with Arrange/Act/Assert.
+                      Use TODO selectors where unknown.”</em>
+                  </li>
+                  <li>LLM outputs a compile-ready test skeleton.</li>
+                  <li>I fill correct selectors, refactor to our style, add assertions.</li>
+                  <li>Faster creation of new tests, especially for standard flows.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example A2 -->
+          <div class="example-item">
+            <h4>2. Debugging Flaky UI Tests</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Re-run flaky tests multiple times to reproduce.</li>
+                  <li>Inspect logs, screenshots, network traffic manually.</li>
+                  <li>Experiment with waits/locators by trial and error.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Here is a flaky Playwright/Selenium test and error logs.
+                      Identify likely root causes and suggest more stable locators and waits.”</em>
+                  </li>
+                  <li>LLM points out timing/DOM issues and suggests better patterns.</li>
+                  <li>I review suggestions, adapt to framework conventions.</li>
+                  <li>Reduced time spent on investigating flakiness.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example A3 -->
+          <div class="example-item">
+            <h4>3. API Test Payload Generation (Postman / REST)</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Manually craft valid and invalid JSON payloads.</li>
+                  <li>Easily overlook some edge-case combinations.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Given this JSON schema, generate 20 invalid payloads and explain why
+                      each one should fail.”</em>
+                  </li>
+                  <li>Use generated payloads directly in Postman/automation tests.</li>
+                  <li>Higher negative coverage with minimal extra time.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example A4 -->
+          <div class="example-item">
+            <h4>4. Log & Error Analysis</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Read long stack traces line by line.</li>
+                  <li>Cross-check logs with code manually.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Explain this stack trace and suggest which step in the test is
+                      most likely failing and why.”</em>
+                  </li>
+                  <li>LLM summarises the error and suspected root cause.</li>
+                  <li>I confirm against logs and code, then fix appropriately.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example A5 -->
+          <div class="example-item">
+            <h4>5. Refactoring & Framework Improvements</h4>
+            <div class="before-after-grid">
+              <div class="ba-panel">
+                <span class="ba-badge ba-before">Before LLM</span>
+                <ul class="bullet-list">
+                  <li>Refactor duplicated test logic manually.</li>
+                  <li>Move slowly from raw tests to Page Object Model.</li>
+                </ul>
+              </div>
+              <div class="ba-panel">
+                <span class="ba-badge ba-after">With LLM</span>
+                <ul class="bullet-list">
+                  <li>
+                    Prompt example:
+                    <em>“Convert these three similar tests into a cleaner Page Object based
+                      design using our existing pattern.”</em>
+                  </li>
+                  <li>LLM suggests refactored version with reusable methods.</li>
+                  <li>I adjust naming, structure, and integrate into repo.</li>
+                  <li>Faster modernisation of the automation suite.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROMPT PATTERNS -->
+    <section id="patterns" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Prompt Engineering Patterns for QA</h2>
+          <p>
+            Good prompts make the model more predictable. That makes it
+            easier to test and easier to trust.
+          </p>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card">
+            <h3>Core Prompt Structure</h3>
+            <p class="small-muted">
+              I usually follow this pattern when designing prompts for QA
+              tasks:
+            </p>
+
+            <div class="pattern-box">
+              <span class="pattern-label">Pattern</span>
+              <p class="pattern-main">
+                ROLE → TASK → CONTEXT → CONSTRAINTS → OUTPUT FORMAT
+              </p>
+            </div>
+
+            <ul class="bullet-list">
+              <li><strong>Role:</strong> “You are a Senior QA Engineer…”</li>
+              <li><strong>Task:</strong> “Generate test cases / analyse bug / summarise risk…”</li>
+              <li><strong>Context:</strong> product, domain, user story.</li>
+              <li><strong>Constraints:</strong> length, style, language, no guessing, etc.</li>
+              <li><strong>Output format:</strong> Gherkin, table, JSON, bullet list.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Patterns I often use</h3>
+            <div class="chip-row">
+              <span class="chip">Role-based prompts</span>
+              <span class="chip">Few-shot examples</span>
+              <span class="chip">Self-check prompts</span>
+              <span class="chip">Guardrail prompts</span>
+              <span class="chip">Template prompts</span>
+              <span class="chip">“Don’t know” prompts</span>
+            </div>
+
+            <p class="small-muted mt-md">
+              Example of a guardrail prompt:
+            </p>
+            <pre class="mini-pre"><code>If there is missing or unclear information,
+explicitly say "I don't know" instead of making up an answer.</code></pre>
+
+            <p class="small-muted">
+              This reduces hallucinations and makes the model’s behaviour
+              easier to validate in tests.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE EXAMPLES -->
+    <section id="examples" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Prompt Examples</h2>
+          <p>
+            Below are simple examples showing how I would talk to an LLM for
+            QA tasks. Use the tabs to switch between use cases.
+          </p>
+        </div>
+
+        <div class="card examples-card">
+          <div class="example-tabs">
+            <button class="example-tab active" data-target="ex-manual">
+              Manual Test Ideas
+            </button>
+            <button class="example-tab" data-target="ex-auto">
+              Automation Skeleton
+            </button>
+            <button class="example-tab" data-target="ex-risk">
+              Risk &amp; Coverage
+            </button>
+          </div>
+
+          <div class="example-content active" id="ex-manual">
+            <div class="example-grid">
+              <div>
+                <h3>Prompt to LLM</h3>
+                <pre><code>You are a Senior QA helping with exploratory testing.
+
+System under test:
+- Online payment form for a UK e-commerce website.
+- Fields: card number, expiry date, CVV, cardholder name, amount, currency (GBP).
+
+Task:
+- Suggest exploratory test ideas focusing on edge cases and risky scenarios.
+
+Constraints:
+- Group ideas into: "Happy path", "Boundary", "Negative / Abuse".
+- Output as bullet points.</code></pre>
+              </div>
+              <div>
+                <h3>What I expect back</h3>
+                <ul class="bullet-list">
+                  <li>Structured list of ideas, not random text.</li>
+                  <li>
+                    Clear categories (happy path / boundary / negative).
+                  </li>
+                  <li>
+                    UK-specific things (GBP, localisation, card rules).
+                  </li>
+                  <li>
+                    I then pick the best ideas and turn them into test
+                    cases.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-content" id="ex-auto">
+            <div class="example-grid">
+              <div>
+                <h3>Prompt to LLM</h3>
+                <pre><code>You are a QA Automation Engineer using Playwright with JavaScript.
+
+Task:
+Generate a test skeleton that verifies a logged-in user can add a product to
+the basket and see it in the cart.
+
+Constraints:
+- Use Playwright test syntax.
+- Include selectors as TODO comments if unknown.
+- Add clear arrange/act/assert sections.</code></pre>
+              </div>
+              <div>
+                <h3>What I expect back</h3>
+                <ul class="bullet-list">
+                  <li>Valid Playwright test structure.</li>
+                  <li>Arrange/Act/Assert sections separated.</li>
+                  <li>`TODO` markers where I must fill real locators.</li>
+                  <li>
+                    I then review, refactor, and integrate with our existing
+                    framework.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-content" id="ex-risk">
+            <div class="example-grid">
+              <div>
+                <h3>Prompt to LLM</h3>
+                <pre><code>You are a QA Lead helping define a test strategy for an LLM-based
+customer support chatbot.
+
+Task:
+Identify key quality risks and map them to test types.
+
+Constraints:
+- Output a table with columns: "Risk", "Example", "Test Type".
+- Include at least: hallucinations, safety, bias, performance.</code></pre>
+              </div>
+              <div>
+                <h3>What I expect back</h3>
+                <ul class="bullet-list">
+                  <li>
+                    A small, clear table linking risks to concrete tests.
+                  </li>
+                  <li>
+                    Items I can translate into real test cases or automation.
+                  </li>
+                  <li>
+                    Starting point for a test strategy document.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          ....
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>
+        © <span id="year"></span> · LLM Testing & Prompt Engineering in QA
+        · Static HTML/CSS/JS demo.
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
